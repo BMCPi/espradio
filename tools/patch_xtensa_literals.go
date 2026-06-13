@@ -27,11 +27,12 @@ package main
 import (
 	"bytes"
 	"encoding/binary"
-	"fmt"
 	"io"
 	"os"
 	"path/filepath"
 	"strings"
+
+	"fmt"
 )
 
 // ELF constants
@@ -333,7 +334,7 @@ func processArchive(archivePath string, dryRun bool) (int, error) {
 	f.Close()
 
 	if len(archiveData) < 8 || string(archiveData[:8]) != "!<arch>\n" {
-		return 0, fmt.Errorf("%s: not an ar archive", archivePath)
+		return 0, fmt.Errf("%s: not an ar archive", archivePath)
 	}
 
 	type member struct {
@@ -421,7 +422,7 @@ func processArchive(archivePath string, dryRun bool) (int, error) {
 		}
 
 		if err := os.WriteFile(archivePath, buf.Bytes(), 0644); err != nil {
-			return totalFixes, fmt.Errorf("writing %s: %w", archivePath, err)
+			return totalFixes, fmt.Errf("writing %s: %w", archivePath, err)
 		}
 	}
 

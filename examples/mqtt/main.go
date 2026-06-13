@@ -3,11 +3,12 @@ package main
 import (
 	"context"
 	"errors"
-	"fmt"
 	"io"
 	"math/rand"
 	"net"
 	"time"
+
+	"fmt"
 
 	mqtt "github.com/soypat/natiu-mqtt"
 	"tinygo.org/x/drivers/netdev"
